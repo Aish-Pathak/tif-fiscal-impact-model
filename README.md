@@ -1,98 +1,114 @@
 # TIF Financial Evaluation Template
 
-**A simple Excel tool that answers one question: if a city borrows money to improve a neighborhood, will the extra tax money it collects later be worth more than the cost of the borrowing?**
+**An Excel model that tests whether a Tax Increment Financing (TIF) project would pay for itself.**
 
-## What is this about?
+![Dashboard](dashboard-inputs-results.png)
 
-Cities sometimes want to improve a run-down neighborhood with new roads, parks or buildings. To pay for it, they can borrow money by issuing a **bond**, which is like a big loan. They then pay the loan back using the **extra property tax** the improved neighborhood brings in. This approach is called **Tax Increment Financing (TIF)**.
+## The idea in brief
 
-The risk is that the improvements may not raise property values enough to cover the loan. This tool helps you check that before any money is spent.
+Cities often want to revitalise a neighborhood but lack the upfront money. One approach is **Tax Increment Financing (TIF)**: the city borrows money by issuing a **bond**, spends it on improvements such as streets, public spaces or site preparation, and repays the bond using the **additional property tax** that rising property values bring in.
 
-## How does it work?
+This works only if the improvements really do lift property values enough to cover the cost of borrowing. This workbook lets you test that before committing to the project.
 
-The tool compares two futures for the same neighborhood:
+## How the model works
 
-1. **Business as usual (BAU):** nothing is done, and property values grow slowly.
+The model builds two pictures of the same neighborhood over the same number of years:
+
+1. **Business as usual (BAU):** the city does nothing, and property values grow at a modest rate.
 2. **With TIF:** the city invests, and property values grow faster.
 
-For each future, it adds up the property tax collected over the years. The difference between the two is the **extra tax money the investment creates**. The tool then subtracts the cost of the loan, which is the interest paid each year plus the original amount borrowed. What is left is the answer.
+Property tax is a fixed percentage of property value, so faster growth means more tax. The difference in tax collected between the two pictures is the **extra revenue created by the investment**.
 
-Because money today is worth more than the same money years from now, the tool converts all future amounts into **today's value** (this is called "present value"). That makes the comparison fair.
+The model then works out what the bond costs: the interest paid every year plus the repayment of the amount borrowed. If the extra revenue is bigger than the cost of the bond, the project pays for itself.
 
-## The answer: NPV
+### Why "present value" matters
 
-The final number is called the **NPV** (Net Present Value). Think of it as the profit or loss of the investment, in today's money.
+A dollar received in 20 years is worth less than a dollar today, because money today can be invested or spent now. To compare things fairly, the model converts every future amount into its **present value**: what it is worth in today's money. The rate used for this is the **discount rate**. A higher discount rate makes future money count for less.
 
-- **NPV above zero:** the extra tax money is more than the cost of the loan. The investment pays off.
-- **NPV below zero:** the loan costs more than the extra tax money. The investment does not pay off.
+### The final answer: NPV
 
-## Screenshots
+**NPV (Net Present Value)** is the project's overall result in today's money:
 
-**The Dashboard, where you type in your assumptions (orange cells) and see the results**
+> NPV = (extra tax revenue created by TIF) − (cost of the bond)
 
-![Dashboard inputs and results](screenshots/dashboard-inputs-results.png)
+- **Positive NPV:** the extra revenue more than covers the bond.
+- **Negative NPV:** the bond costs more than the extra revenue brings in.
 
-**Example results for the sample neighborhood (Lakefront)**
+## Example result
 
-![Results chart](screenshots/results-chart.png)
+The file ships with sample inputs for a neighborhood called Lakefront. All figures are in today's money.
 
-**The Intro sheet, which explains every term inside the workbook**
-
-![Intro sheet](screenshots/intro-sheet.png)
-
-## An example, in plain numbers
-
-The file comes with sample numbers for a neighborhood called Lakefront:
-
-| What we found out | Amount (in today's money) |
+| Item | Amount |
 |---|---|
-| Tax collected if nothing is done | $194.9 million |
+| Tax collected with no investment (BAU) | $194.9 million |
 | Tax collected with the TIF investment | $258.6 million |
-| **Extra tax money created by the TIF** | **$63.7 million** |
-| Cost of the loan (interest plus repaying the amount borrowed) | $48.0 million |
-| **Profit after paying for the loan (NPV)** | **$15.7 million** |
+| **Extra tax revenue created by TIF** | **$63.7 million** |
+| Cost of the bond (interest plus repayment) | $48.0 million |
+| **NPV** | **$15.7 million** |
 
-In this example, the investment pays off, with about $15.7 million to spare.
+With these assumptions, the project pays for itself with about $15.7 million to spare.
 
-## How to use it
+## How sensitive is the result?
 
-1. **Download** the file `TIF_FINANCIAL_TEMPLATE.xlsm` from this page and open it in **Microsoft Excel on a computer**.
-2. **Click "Enable Macros"** (or "Enable Content") when Excel asks. This is needed for the Refresh button to work. If Excel blocks the file, right-click it, choose **Properties**, tick **Unblock** and click **OK**, then open it again.
-3. Go to the **Dashboard** sheet and change the **orange cells** to match your situation.
-4. Click the **REFRESH** button. The results and chart update.
-5. Look at the **NPV**. Above zero is good, below zero is not.
+The answer rests on assumptions, so it is worth seeing how much it moves when they change. The tables below change one assumption at a time and keep everything else at the sample values.
 
-> **Using Excel in a web browser?** The Refresh button does not work there. Instead, change the orange cells, click anywhere inside the small results table, then choose **Data → Refresh All**.
+**If property values grow by a different amount with TIF** (the sample assumes 5% a year, against 2.5% without TIF):
 
-## What do the orange cells mean?
+| Growth with TIF | 3.0% | 3.5% | 4.0% | 4.5% | **5.0%** | 5.5% | 6.0% |
+|---|---|---|---|---|---|---|---|
+| NPV ($ million) | −37.0 | −25.2 | −12.6 | 1.1 | **15.7** | 31.5 | 48.5 |
 
-| Setting | Plain-English meaning | Sample value |
+The project breaks even at growth of roughly **4.5% a year**. If the improvements lift growth by less than that, the project loses money.
+
+**If the discount rate is different** (the sample uses 8%):
+
+| Discount rate | 5% | 6% | 7% | **8%** | 9% | 10% |
+|---|---|---|---|---|---|---|
+| NPV ($ million) | 65.5 | 41.1 | 25.8 | **15.7** | 9.0 | 4.3 |
+
+The NPV stays positive across this range, but the result depends much more on how much faster values grow because of TIF than on the discount rate.
+
+## What you can change
+
+Everything you can change is in the orange cells on the **Dashboard** sheet.
+
+| Setting | What it means | Sample value |
 |---|---|---|
-| Tax Rate | How much property tax is charged each year, as a percentage of the property's value | 2.23% |
-| Discount Rate | How much less future money is worth compared with money today (the higher it is, the less future money counts) | 8% |
-| Number of Years | How many years into the future you want to look | 20 |
-| BAU Assessed Value Growth Rate | How fast property values rise each year if the city does nothing | 2.5% |
-| TIF Assessed Value Growth Rate | How fast property values are expected to rise each year if the city invests | 5% |
-| Coupon Rate | The yearly interest rate on the loan (bond) | 5% |
-| Bond Face Value | The amount of money borrowed | $68,000,000 |
-| Initial Assessed Value | What all the properties in the neighborhood are worth right now | $500,000,000 |
-| Neighbourhood | The name of the area being studied | Lakefront |
+| Tax Rate | Property tax charged each year, as a percentage of property value | 2.23% |
+| Discount Rate | How much less future money is worth compared with money today | 8% |
+| Number of Years | How far into the future to look. This is also the length of the bond | 20 |
+| BAU Assessed Value Growth Rate | Yearly growth in property values if the city does nothing | 2.5% |
+| TIF Assessed Value Growth Rate | Yearly growth in property values if the city invests | 5% |
+| Coupon Rate | Yearly interest rate on the bond | 5% |
+| Bond Face Value | Amount borrowed | $68,000,000 |
+| Initial Assessed Value | Total value of the neighborhood's properties today | $500,000,000 |
+| Neighbourhood | Name of the area (a label only) | Lakefront |
 
-## What is inside the Excel file?
+## How to use the workbook
+
+1. **Download** `TIF_FINANCIAL_TEMPLATE.xlsm` from this page and open it in **Microsoft Excel on a computer**.
+2. **Enable macros** when Excel asks. If the file is blocked, right-click it, choose **Properties**, tick **Unblock**, click **OK**, then open it again.
+3. On the **Dashboard** sheet, change only the **orange cells**.
+4. Click **REFRESH** to update the results and chart.
+5. Check the **NPV** in the results table.
+
+**Using Excel in a web browser?** Macros do not run there, so the Refresh button will not work. Change the orange cells, click anywhere inside the results table, then choose **Data → Refresh All**.
+
+The workbook has three sheets:
 
 | Sheet | What it is for |
 |---|---|
-| **Intro** | Instructions and a glossary explaining every term |
-| **Dashboard** | Where you enter your numbers and see the results and chart |
-| **Calculations** | The year-by-year maths behind the scenes (please don't edit) |
+| **Intro** | Instructions and a glossary of every term |
+| **Dashboard** | Where you enter assumptions and see results |
+| **Calculations** | The year-by-year workings behind the results (please don't edit) |
 
-## Things to keep in mind
+## What to keep in mind
 
-- **The answer depends on a guess.** The biggest factor is how much faster property values are expected to grow with the investment. If that guess is too optimistic, the result will be too.
-- **The loan is assumed to last as long as the time period you choose** (20 years in the example).
-- **Tax collected after the chosen period is also counted.** The tool assumes it continues at the same level forever, and this makes up a large part of the totals.
-- **Some real-world costs are left out,** such as inflation, people who don't pay their taxes, changes to the tax rate over time, and the fees for issuing the bond.
+These are the main limits of the model. They matter when you interpret the result.
 
-## What you need
-
-Microsoft Excel on a Windows or Mac computer, with macros allowed.
+- **The result is only as good as the growth assumption.** The model does not predict how much a project will raise property values. You supply that number, and the answer is very sensitive to it.
+- **A large part of the benefit comes after the period you choose.** The model assumes tax revenue after the final year continues at the same level forever. In the sample, this accounts for about half of the $63.7 million of extra revenue. A more cautious assumption would give a lower NPV.
+- **The same discount rate is used for revenue and for the bond.** Because the bond's interest rate (5%) is lower than the discount rate (8%), the bond's cost in today's money ($48.0 million) is well below the $68 million actually borrowed. Using a different discount rate would change the result.
+- **The bond is simple.** It pays the same interest each year and is repaid in full at the end. Issuance fees, reserve funds and other real-world costs are not included.
+- **All extra revenue is assumed to be available** to pay for the project. In practice, rules about how much of the increase a city may keep, and how it is shared with other taxing bodies, can reduce this.
+- **No uncertainty.** The model gives one answer for one set of inputs. It does not include inflation, unpaid taxes, changes in the tax rate, or economic ups and downs.
